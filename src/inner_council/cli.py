@@ -22,6 +22,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", help="覆盖配置中的模型名称")
     parser.add_argument("--base-url", help="覆盖配置中的 API base URL")
     parser.add_argument("--api-key-env", help="覆盖配置中的 API key 环境变量名")
+    parser.add_argument(
+        "--no-user-turns",
+        action="store_true",
+        help="关闭每轮结束后的用户公开发言输入",
+    )
     args = parser.parse_args(argv)
 
     topic = args.topic
@@ -50,6 +55,7 @@ def main(argv: list[str] | None = None) -> int:
             client=client,
             prompt_set=prompt_set,
             progress=lambda message: print(message, file=sys.stderr),
+            user_input=None if args.no_user_turns else _prompt_user_turn,
         )
     except (
         AgentConfigError,
@@ -93,3 +99,12 @@ def _print_list(title: str, items: list[str]) -> None:
         return
     for item in items:
         print(f"- {item}")
+
+
+def _prompt_user_turn(round_index: int, session) -> str | None:
+    print(
+        f"\n第 {round_index} 轮角色发言结束。你可以输入一段公开发言，"
+        "直接回车则跳过：",
+        file=sys.stderr,
+    )
+    return input("> ").strip()

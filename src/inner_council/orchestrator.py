@@ -31,6 +31,7 @@ def run_session(
     client: LLMClient,
     prompt_set: PromptBook,
     progress: callable | None = None,
+    user_input: callable | None = None,
 ) -> SessionRecord:
     if not topic.strip():
         raise OrchestrationError("议题不能为空")
@@ -100,6 +101,20 @@ def run_session(
                     created_at=timestamp,
                 ),
             )
+
+        if user_input is not None:
+            user_speech = user_input(round_index, session)
+            if user_speech and user_speech.strip():
+                session = storage.append_public_turn(
+                    session,
+                    PublicTurn(
+                        round_index=round_index,
+                        agent_id="user",
+                        agent_name="用户",
+                        public_speech=user_speech.strip(),
+                        created_at=now_iso(),
+                    ),
+                )
 
     _notify(progress, "见证者正在整理过程张力...")
     raw_reflection = client.complete(prompts.build_reflection_messages(session))

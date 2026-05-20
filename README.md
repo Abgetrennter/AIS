@@ -9,6 +9,7 @@
 - 每个角色先生成 `private_thought` 私有内心草稿，再基于草稿生成 `public_speech`。
 - `private_thought` 只保存到该角色自己的本地记忆文件。
 - `public_speech` 进入公开会话记录。
+- 每轮角色发言结束后，用户可以输入一段公开发言，后续角色和见证者都能看到。
 - 最后由“见证者”整理张力、反复主题、被忽略的声音和未决问题。
 
 这不是心理治疗、诊断或医疗建议工具。
@@ -69,6 +70,12 @@ python -m inner_council --rounds 1 --topic "我想恢复运动"
 
 ```powershell
 python -m inner_council --prompts "configs/prompts.local.json" --topic "我想开始一个副业"
+```
+
+默认每轮结束后会提示你输入公开发言；直接回车会跳过。关闭用户插话：
+
+```powershell
+python -m inner_council --no-user-turns --topic "我想开始一个副业"
 ```
 
 ## 调整提示词
@@ -133,7 +140,7 @@ INNER_COUNCIL_PROMPTS_PATH=configs/prompts.local.json
 
 ## 在线 API 隐私边界
 
-程序会把当前议题、公开发言历史、当前角色设定，以及当前角色自己的私有记忆发送给配置的在线 API。程序不会把其他角色的私有记忆发送给当前角色，也不会把私有记忆写入公开会话文件。
+程序会把当前议题、公开发言历史、用户公开发言、当前角色设定，以及当前角色自己的私有记忆发送给配置的在线 API。程序不会把其他角色的私有记忆发送给当前角色，也不会把私有记忆写入公开会话文件。
 
 ## 测试
 
