@@ -1,0 +1,22 @@
+{
+  "filePath": ".spec-workflow/specs/inner-council-mvp/requirements.md",
+  "currentVersion": 2,
+  "snapshots": [
+    {
+      "version": 1,
+      "filename": "snapshot-001.json",
+      "timestamp": "2026-05-20T07:42:28.331Z",
+      "trigger": "initial",
+      "approvalId": "approval_1779262948320_9g0vudu5t",
+      "approvalTitle": "AI 内在议会 v0.1 需求文档审批"
+    },
+    {
+      "version": 2,
+      "filename": "snapshot-002.json",
+      "timestamp": "2026-05-20T07:48:28.435Z",
+      "trigger": "approved",
+      "approvalId": "approval_1779262948320_9g0vudu5t",
+      "approvalTitle": "AI 内在议会 v0.1 需求文档审批"
+    }
+  ]
+}

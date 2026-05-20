@@ -1,0 +1,12 @@
+{
+  "provider": "openai-compatible",
+  "model": "gpt-4.1-mini",
+  "base_url": "https://api.openai.com/v1",
+  "api_key_env": "OPENAI_API_KEY",
+  "timeout_seconds": 60,
+  "retry_count": 1,
+  "default_rounds": 2,
+  "agents_path": "configs/agents.default.json",
+  "prompts_path": "configs/prompts.default.json",
+  "data_dir": "data"
+}
